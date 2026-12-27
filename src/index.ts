@@ -16,15 +16,11 @@ const app = new App({
             await say(`<@${event.user}>, hi.`);
         }
     });
-    app.message('sua', async ({ message, say }) => {
-    if (
-        message.subtype === undefined ||
-        message.subtype === 'bot_message' ||
-        message.subtype === 'file_share' ||
-        message.subtype === 'thread_broadcast'
-    ) {
-        await say(`hey, that's me <@${message.user}>.`);
-    }
+    app.command('/sing', async ({ command, ack, respond }) => {
+    // Acknowledge command request
+    await ack();
+
+    await respond(`Listen to "Ruler of my Heart" or "Unknown" if you want to hear my voice.`);
     });
      app.message('mizi', async ({ message, say }) => {
     if (
